@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- 正式提供公共 GitHub 仓库、版本化 Release 归档和 npm Registry 分发流程。
+- 使用 GitHub Actions OIDC 可信发布同一份已通过独立安装与浏览器测试的 tgz，无需长期发布令牌。
+- 保持 0.2.0 的组件 API 和主题兼容；消费项目独立固定依赖版本并回归部署。
+
 ## 0.2.1-rc.0
 
 - Bootstrap the public jusert/p-ui repository and npm package ownership.
