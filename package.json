@@ -1,0 +1,109 @@
+{
+  "name": "summit-design-system",
+  "version": "0.2.1-rc.0",
+  "type": "module",
+  "scripts": {
+    "theme:export": "node scripts/export-theme.mjs",
+    "dev": "npm run theme:export && vite --host 127.0.0.1",
+    "build": "npm run build:lib && npm run build:playground",
+    "build:lib": "npm run theme:export && vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json && node scripts/build-library-assets.mjs",
+    "build:playground": "npm run theme:export && vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "prepare": "node scripts/prepare.mjs",
+    "prepack": "npm run build:lib && node scripts/check-package.mjs",
+    "pack:local": "node scripts/pack.mjs",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:package": "node scripts/check-package.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:installed": "node scripts/verify-installed.mjs 0.2.0",
+    "test:toolbox": "node scripts/verify-toolbox.mjs",
+    "release:check": "node scripts/check-release.mjs",
+    "test:pack": "node scripts/test-packed.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@vitejs/plugin-vue": "6.1.2",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vue-tsc": "3.4.5",
+    "@lucide/vue": "1.96.0",
+    "vue": "3.5.48"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "description": "P UI: shared Vue components and framework-independent Summit design system",
+  "license": "MIT",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "DESIGN.md",
+    "AGENTS.md",
+    "docs/COMPONENTS.md",
+    "docs/RELEASING.md",
+    "public/licenses/FONT-NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/theme/primitives.css",
+    "./theme/summit.css": "./dist/theme/tokens.css",
+    "./theme/light.css": "./dist/theme/light.css",
+    "./fonts.css": "./dist/theme/fonts.css",
+    "./shell.css": "./dist/theme/shell.css",
+    "./tokens.json": "./dist/theme/tokens.json",
+    "./assets/*": "./dist/*",
+    "./tools": {
+      "types": "./dist/tools/copy-assets.d.ts",
+      "import": "./dist/tools/copy-assets.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "summit-assets": "./dist/tools/copy-assets.mjs"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.5.0 <4"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "packageManager": "npm@11.21.3",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jusert/p-ui.git"
+  },
+  "homepage": "https://github.com/jusert/p-ui#readme",
+  "bugs": {
+    "url": "https://github.com/jusert/p-ui/issues"
+  },
+  "keywords": [
+    "vue",
+    "components",
+    "design-system",
+    "summit",
+    "css-variables"
+  ]
+}

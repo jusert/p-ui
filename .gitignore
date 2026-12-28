@@ -1,0 +1,26 @@
+node_modules/
+dist/
+playground-dist/
+artifacts/
+.package-smoke/
+.integration/
+.npm-cache/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+!.env.example
+public/theme/
+/src/generated/
+
+# Local inspiration and restricted font: preserve locally, never upload.
+/DingTalk JinBuTi.ttf
+/绿色天堂简单创意设计3840x2160壁纸_彼岸图网.jpg
+
+# Local consumer rollout records do not belong in the public library repository.
+/docs/DEPLOYMENT-*.md
+/docs/MIGRATION.md
+/docs/integration-results.json
+/docs/production-verification.json
+/docs/screenshots/production/
+/docs/screenshots/integration/

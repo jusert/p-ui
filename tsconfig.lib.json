@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": false,
+    "newLine": "lf",
+    "rootDir": "src",
+    "outDir": "dist/types"
+  },
+  "include": [
+    "src/index.ts",
+    "src/components/**/*.ts",
+    "src/components/**/*.vue",
+    "src/layouts/**/*.vue"
+  ],
+  "exclude": ["src/views", "src/lib", "src/App.vue", "src/main.ts"]
+}

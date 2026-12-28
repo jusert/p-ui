@@ -1,0 +1,8 @@
+/* Imported ONLY by main.ts in development; loopback-only Vite endpoint. */
+@font-face {
+  font-family: 'Summit DingTalk';
+  src: url('/__local-fonts/dingtalk.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+playground-dist
+artifacts
+.package-smoke
+.integration
+.npm-cache
+public/theme
+public/brand/summit-logo.svg
+public/licenses/JetBrainsMono-OFL.txt
+package-lock.json
+src/generated
+test-results
+playwright-report
